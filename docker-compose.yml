@@ -91,6 +91,21 @@ services:
     networks:
       - expense_tracker_net
 
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: expense_tracker_frontend
+    ports:
+      - "3000:80"
+    environment:
+      VITE_API_URL: http://web:8000
+    depends_on:
+      - web
+    networks:
+      - expense_tracker_net
+
 volumes:
   postgres_data:
   redis_data:

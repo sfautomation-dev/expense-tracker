@@ -1,3 +1,151 @@
+# Expense Categorizer
+
+A full-stack expense management and categorization application with a modern React frontend and production-ready FastAPI backend.
+
+## Project Overview
+
+**Expense Categorizer** is a web application that helps users upload, manage, and automatically categorize their expenses. It features:
+
+- CSV file upload with async processing
+- Automatic transaction categorization using rule-based and ML classification
+- Transaction browsing with advanced filtering
+- Manual category override functionality
+- Dashboard with expense analytics
+- Review page for transactions needing attention
+
+## Full Stack Architecture
+
+### Frontend
+
+- **React 18** + **Vite** with modern JavaScript
+- **React Router** for navigation
+- **React Query** for server state management
+- **TailwindCSS** for styling
+- **react-hook-form** + **zod** for validation
+- Responsive design with mobile support
+
+### Backend
+
+- **FastAPI**: RESTful API server
+- **SQLAlchemy**: ORM for PostgreSQL
+- **Celery**: Async task queue for background processing
+- **Redis**: Celery broker and result backend
+- **PostgreSQL**: Primary data store
+
+### Services
+
+- `frontend`: React app (port 3000)
+- `web`: FastAPI backend (port 8000)
+- `worker`: Celery worker for async jobs
+- `db`: PostgreSQL database (port 5432)
+- `redis`: Redis cache/broker (port 6379)
+
+## Quick Start
+
+### Prerequisites
+
+- Docker & Docker Compose
+
+### Start the Full Stack
+
+```bash
+docker compose up --build -d
+```
+
+This will start all services:
+
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:8000
+- API Docs: http://localhost:8000/docs
+  Wait for all services to be healthy:
+
+```bash
+docker compose ps
+```
+
+All services should show "healthy" or "running" status.
+
+### Frontend Development (Local)
+
+Run frontend separately from Docker for faster development:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Then update your `.env` to point to the backend:
+
+```env
+VITE_API_URL=http://localhost:8000
+```
+
+Frontend will be available at http://localhost:3000
+
+### Backend Development (Local)
+
+See [backend/README.md](backend/README.md) for local backend setup instructions.
+
+## Usage
+
+### Dashboard
+
+View expense summary for the current month:
+
+- Total expenses
+- Transactions needing review
+- Category breakdown chart
+
+### Upload Page
+
+Upload a CSV file with your expenses:
+
+1. Click upload area or drag-and-drop
+2. CSV must have columns: date, merchant, amount (at minimum)
+3. Backend processes file asynchronously
+4. Check upload status in real-time
+
+Download sample CSV: [backend/app/sample_data/invoices_sample.csv](backend/app/sample_data/invoices_sample.csv)
+
+### Transactions Page
+
+Browse all transactions with filters:
+
+- Filter by category, date range, amount
+- Pagination support
+- Click row to view details and override category
+
+### Review Page
+
+Transactions automatically categorized but with low confidence appear here.
+Quick actions to accept or manually override suggestions.
+
+## API Endpoints
+
+All under `/api/v1`:
+
+### Uploads
+
+- `POST /uploads` - Upload CSV file
+- `GET /uploads/{job_id}` - Check upload status
+
+### Transactions
+
+- `GET /transactions` - List with filters
+- `GET /transactions/{id}` - Get details
+- `POST /transactions/{id}/override` - Override category
+
+### Categories
+
+- `GET /categories` - List all categories
+
+Full interactive docs at http://localhost:8000/docs
+
+---
+
+## Backend Documentation
+
 # Expense Categorizer Backend
 
 A production-ready backend for categorizing expenses using FastAPI, SQLAlchemy, Celery, and PostgreSQL. Includes async CSV ingestion and rule-based + ML classification.
